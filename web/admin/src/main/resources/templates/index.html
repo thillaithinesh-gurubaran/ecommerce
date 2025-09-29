@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+	xmlns:sec="https://www.thymeleaf.org/thymeleaf-extras-springsecurity5">
+
+<head th:replace="fragments :: page_head('Home - Shopme Admin', 'none')" />
+<body>
+<div class="container-fluid">
+
+	<div th:replace="navigation :: menu"></div>
+
+	<!--<div>
+		<h2>Shopme Control Panel</h2>
+		Welcome 
+		<a th:href="@{/account}"
+			sec:authentication="principal.fullname"></a>
+		<span sec:authentication="principal.authorities"></span>
+	</div>-->
+
+	<div class="card" style="width: 18rem;">
+		<div class="card-body">
+			</br>
+			<!--<img th:src="@{/images/ShopmeAdminBig.png}" class="card-img-top"/>-->
+			<img th:src="@{/images/easyshop.png}" class="card-img-top"/>
+			</br>
+			<h5 class="card-title">Control Panel</h5>
+			<p class="card-text">
+				Name : <a th:href="@{/account}" sec:authentication="principal.fullname"></a>
+			</p>
+			Role(s) : <a href="#" class="btn btn-warning"><span sec:authentication="principal.authorities"></span></a>
+		</div>
+	</div>
+
+	<div th:replace="fragments :: footer"></div>
+	
+</div>
+</body>
+</html>

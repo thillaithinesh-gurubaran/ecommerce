@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+
+<div th:fragment="menu">
+
+    <!-- Logout -->
+    <form th:action="@{/logout}" method="post" th:hidden="true" name="logoutForm">
+        <input type="submit"/>
+    </form>
+
+    <nav class="navbar navbar-expand-lg custom-navbar">
+        <a class="navbar-brand" th:href="@{/}">
+            <img th:src="@{/site-logo/logo.png}" height="50" width="50"/>
+        </a>
+
+        <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#topNavbar">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="topNavbar">
+            <!-- Left-aligned menu links -->
+            <ul class="navbar-nav">
+                <th:block sec:authorize="hasAuthority('Admin')">
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" data-toggle="dropdown" href="#">Users</a>
+                        <div class="dropdown-menu">
+                            <a class="dropdown-item" th:href="@{/users/new}">
+                                <i class="fas fa-plus-circle mr-2"></i> Create New
+                            </a>
+
+                            <a class="dropdown-item" th:href="@{/users}">
+                                <i class="fas fa-list mr-2"></i> View All
+                            </a>
+                        </div>
+                    </li>
+                </th:block>
+
+                <th:block sec:authorize="hasAnyAuthority('Admin', 'Editor')">
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" data-toggle="dropdown" href="#">Categories</a>
+                        <div class="dropdown-menu">
+                            <a class="dropdown-item" th:href="@{/categories/new}">
+                                <i class="fas fa-plus-circle mr-2"></i> Create New
+                            </a>
+
+                            <a class="dropdown-item" th:href="@{/categories}">
+                                <i class="fas fa-list mr-2"></i> View All
+                            </a>
+                        </div>
+                    </li>
+
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" data-toggle="dropdown" href="#">Brands</a>
+                        <div class="dropdown-menu">
+                            <a class="dropdown-item" th:href="@{/brands/new}">
+                                <i class="fas fa-plus-circle mr-2"></i> Create New
+                            </a>
+
+                            <a class="dropdown-item" th:href="@{/brands}">
+                                <i class="fas fa-list mr-2"></i> View All
+                            </a>
+                        </div>
+                    </li>
+                </th:block>
+
+                <th:block sec:authorize="hasAnyAuthority('Admin', 'Salesperson', 'Editor', 'Shipper')">
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" data-toggle="dropdown" href="#">Products</a>
+                        <div class="dropdown-menu">
+                            <a class="dropdown-item" th:href="@{/products/new}">
+                                <i class="fas fa-plus-circle mr-2"></i> Create New
+                            </a>
+
+                            <a class="dropdown-item" th:href="@{/products}">
+                                <i class="fas fa-list mr-2"></i> View All
+                            </a>
+                            <a class="dropdown-item" sec:authorize="hasAuthority('Admin')" th:href="@{/reviews}">
+                                <i class="fas fa-star mr-2"></i> Reviews
+                            </a>
+                        </div>
+                    </li>
+                </th:block>
+
+                <th:block sec:authorize="hasAnyAuthority('Admin', 'Salesperson')">
+                    <li class="nav-item">
+                        <a class="nav-link" th:href="@{/customers}">Customers</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" th:href="@{/shipping_rates}">Shipping Rates</a>
+                    </li>
+                </th:block>
+            </ul>
+
+            <!-- Right-aligned user info and logout -->
+            <ul class="navbar-nav ml-auto">
+                <li class="nav-item">
+                    <span class="fas fa-user fa-2x icon-silver nav-link"></span>
+                </li>
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" data-toggle="dropdown" href="#"
+                       sec:authentication="principal.fullname"></a>
+
+                    <div class="dropdown-menu dropdown-menu-right">
+                        <!-- Profile Link -->
+                        <a class="dropdown-item" th:href="@{/account}">
+                            <i class="fas fa-user-circle mr-2"></i> Profile
+                        </a>
+
+                        <!-- Logout Link -->
+                        <a class="dropdown-item text-danger" href="#" onclick="document.logoutForm.submit();">
+                            <i class="fas fa-sign-out-alt mr-2"></i> Logout
+                        </a>
+                    </div>
+                </li>
+            </ul>
+
+        </div>
+    </nav>
+
+</div>
+</body>
+</html>

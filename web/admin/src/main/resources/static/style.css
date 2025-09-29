@@ -1,0 +1,65 @@
+*.icon-white {color: white}
+*.icon-silver {color: silver}
+*.icon-green {color: green}
+*.icon-dark {color: gray}
+*.icon-red {color: red}
+*.icon-red-favour {color: #d44324}
+*.icon-orange {color: #fc5b05}
+*.icon-yellow {color: #f9e603}
+*.icon-blue {color: #160555}
+
+@media screen and (max-width: 768px) {
+	/* small screen */
+	div.full-details { display: none }
+	div.less-details { display: block; }
+}
+
+@media screen and (min-width: 768px) and (max-width: 1024px) {
+	/* medium screen */
+	div.full-details { display: block; }
+	div.less-details { display: none; }
+	.hideable-column { display: none }
+}
+
+@media screen and (min-width: 1024px) {
+	/* small screen */
+	div.less-details { display: none; }
+	.hideable-column { display: table-cell; }
+}
+
+.custom-navbar {
+    background-color: orange !important;
+}
+
+.custom-navbar .nav-link,
+.custom-navbar .navbar-brand {
+    color: #f8f9fa !important; /* Light white */
+}
+
+.custom-navbar .nav-link:hover,
+.custom-navbar .navbar-brand:hover {
+    color: #ffffff !important; /* Pure white on hover */
+}
+
+.custom-navbar .dropdown-menu {
+    background-color: #fff; /* Keep dropdowns readable */
+}
+
+.custom-navbar .dropdown-item {
+    color: #212529; /* Dark text inside dropdown */
+}
+
+/* Toggler button styles */
+.navbar-toggler {
+  background-color: transparent;     /* No background */
+  border: 1px solid white;           /* White border */
+  outline: none;
+  box-shadow: none;
+  padding: 0.25rem 0.75rem;
+  border-radius: 4px;                /* Optional: rounded corners */
+}
+
+/* White hamburger icon lines */
+.navbar-toggler-icon {
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='white' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+}

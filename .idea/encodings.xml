@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="Encoding">
+    <file url="file://$PROJECT_DIR$/ShopmeCommon/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/ShopmeWebParent/ShopmeBackEnd/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/ShopmeWebParent/ShopmeFrontEnd/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/ShopmeWebParent/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/ShopmeWebParent/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/common/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/web/admin/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/web/consumer/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/web/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/web/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/../spring/door2door/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/../spring/door2door/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/../spring/tnspl/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/../spring/tnspl/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/../../tnspl/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/../../tnspl/src/main/resources" charset="UTF-8" />
+  </component>
+</project>
